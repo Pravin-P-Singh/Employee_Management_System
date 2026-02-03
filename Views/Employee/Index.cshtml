@@ -1,0 +1,35 @@
+﻿@model List<Employee>
+
+<h2>Employees</h2>
+
+<a asp-action="Create" class="btn btn-primary">Add Employee</a>
+<a asp-action="Deleted" class="btn btn-warning">View Deleted</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@emp.Salary</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@emp.EmployeeId" class="btn btn-sm btn-info">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@emp.EmployeeId"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

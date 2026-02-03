@@ -1,0 +1,33 @@
+﻿@model List<Employee>
+
+<h2>Deleted Employees</h2>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Active</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@emp.Salary</td>
+                <td>
+                    <a asp-action="Restore"
+                       asp-route-id="@emp.EmployeeId"
+                       class="btn btn-sm btn-success">
+                        Restore
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
